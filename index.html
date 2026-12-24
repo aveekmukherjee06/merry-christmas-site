@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Bestie ✨</title>
+  <meta name="description" content="A cozy, funny Merry Christmas surprise made for my best friend." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Snowfall & Sparkle Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Background Glows -->
+  <div class="ambient ambient-gold" aria-hidden="true"></div>
+  <div class="ambient ambient-berry" aria-hidden="true"></div>
+  <div class="ambient ambient-pine" aria-hidden="true"></div>
+
+  <!-- Twinkling Fairy Lights Garland -->
+  <div class="fairy-lights" aria-hidden="true" id="fairy-lights"></div>
+
+  <!-- Floating Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#top" class="brand" aria-label="Home">
+      <svg class="brand-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.5l2.7 6.8 7.3.6-5.5 4.8 1.7 7.1L12 17l-6.2 3.8 1.7-7.1L2 8.9l7.3-.6L12 1.5z" />
+      </svg>
+      <span>Christmas <em class="brand-year">2026</em></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#gift">Your Gift</a>
+      <a href="#perks">Why Me</a>
+      <a href="#letter">Note</a>
+      <a href="#wishes">Wishes</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button type="button" class="icon-btn" id="snow-toggle" aria-pressed="true" title="Toggle snow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="music-toggle" aria-pressed="false" title="Play gentle music box melody">
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+          <line x1="3" y1="3" x2="21" y2="21" />
+        </svg>
+        <svg class="icon-playing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </button>
+      <button type="button" class="customize-btn" id="open-customize">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+        <span>Personalize</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content reveal">
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>December 25, 2026 &bull; Special Edition</span>
+        </div>
+
+        <p class="hero-script">Merry Christmas,</p>
+        <h1 class="hero-title">
+          My Favorite <span class="gold-italic" id="hero-name">Bestie</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Warm lights, snowy vibes, zero drama (okay maybe a little drama), and one very honest
+          Christmas surprise made just for you.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#gift" class="btn btn-primary" id="hero-cta">
+            <span>Open Your Gift</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12v10H4V12" />
+              <path d="M2 7h20v5H2z" />
+              <path d="M12 22V7" />
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+            </svg>
+          </a>
+          <a href="#letter" class="btn btn-ghost">Read My Note</a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-pill">
+            <span class="meta-label">Bestie Level</span>
+            <span class="meta-value">Iconic</span>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-pill">
+            <span class="meta-label">Wrapping Paper</span>
+            <span class="meta-value">0%</span>
+          </div>
+          <div class="meta-divider" aria-hidden="true"></div>
+          <div class="meta-pill">
+            <span class="meta-label">Honesty</span>
+            <span class="meta-value">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative Festive Snow Globe Visual -->
+      <div class="hero-visual reveal" aria-label="Interactive Christmas globe">
+        <div class="globe-wrap" id="snow-globe" role="button" tabindex="0" title="Tap to shake the globe">
+          <div class="globe-halo"></div>
+          <div class="globe-glass">
+            <div class="globe-stars" aria-hidden="true">
+              <span class="g-star s1"></span>
+              <span class="g-star s2"></span>
+              <span class="g-star s3"></span>
+              <span class="g-star s4"></span>
+              <span class="g-star s5"></span>
+            </div>
+            <!-- Stylized Christmas Tree SVG -->
+            <svg class="globe-tree" viewBox="0 0 200 220" aria-hidden="true">
+              <defs>
+                <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3a7d5c" />
+                  <stop offset="100%" stop-color="#173a2c" />
+                </linearGradient>
+                <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff4c4" />
+                  <stop offset="100%" stop-color="#e3b14f" />
+                </linearGradient>
+              </defs>
+              <!-- Soft moon glow -->
+              <circle cx="100" cy="84" r="56" fill="rgba(243, 207, 122, 0.12)" />
+              <!-- Trunk -->
+              <rect x="89" y="168" width="22" height="24" rx="4" fill="#5e3a28" />
+              <!-- Tree layers -->
+              <polygon points="100,42 54,108 146,108" fill="url(#treeGrad)" />
+              <polygon points="100,74 42,142 158,142" fill="url(#treeGrad)" />
+              <polygon points="100,108 30,174 170,174" fill="url(#treeGrad)" />
+              <!-- Garland curves -->
+              <path d="M68 96 Q100 112 132 96" fill="none" stroke="#f3cf7a" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+              <path d="M54 132 Q100 152 146 132" fill="none" stroke="#f3cf7a" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+              <path d="M44 164 Q100 184 156 164" fill="none" stroke="#f3cf7a" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+              <!-- Ornaments -->
+              <circle cx="86" cy="96" r="5" fill="#e15666" />
+              <circle cx="118" cy="100" r="4.5" fill="#f7dfa0" />
+              <circle cx="72" cy="134" r="5.5" fill="#f7dfa0" />
+              <circle cx="104" cy="128" r="5" fill="#e15666" />
+              <circle cx="132" cy="138" r="4.5" fill="#d94b5d" />
+              <circle cx="62" cy="166" r="5" fill="#e15666" />
+              <circle cx="96" cy="162" r="5.5" fill="#fff1c2" />
+              <circle cx="128" cy="165" r="5" fill="#e15666" />
+              <!-- Tiny snow mounds -->
+              <ellipse cx="100" cy="194" rx="88" ry="20" fill="#fdf6ea" opacity="0.92" />
+              <!-- Star topper -->
+              <path
+                d="M100 16l4.6 10.6 11.4 1-8.7 7.6 2.6 11.3L100 40.6l-9.9 5.9 2.6-11.3-8.7-7.6 11.4-1L100 16z"
+                fill="url(#starGrad)"
+                class="tree-star"
+              />
+            </svg>
+            <div class="globe-flakes" aria-hidden="true" id="globe-flakes"></div>
+            <div class="globe-reflection" aria-hidden="true"></div>
+          </div>
+          <div class="globe-base">
+            <span class="globe-plaque" id="globe-plaque">For My Bestie</span>
+          </div>
+          <p class="globe-hint">Tap the globe for extra magic</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Iconic Gift Section -->
+    <section class="section gift-section" id="gift">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-tag">The Main Event</span>
+          <h2>Your Christmas <span class="gold-italic">Gift</span></h2>
+          <p class="section-sub">
+            Carefully chosen, priceless, and honestly impossible to return.
+          </p>
+        </div>
+
+        <div class="gift-stage reveal" id="gift-stage">
+          <!-- Interactive Gift Box -->
+          <button
+            type="button"
+            class="gift-box"
+            id="gift-box"
+            aria-expanded="false"
+            aria-controls="gift-reveal-card"
+            aria-label="Open your Christmas gift"
+          >
+            <div class="gift-glow" aria-hidden="true"></div>
+            <div class="gift-lid" aria-hidden="true">
+              <div class="bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-body">
+                <span class="ribbon-vertical"></span>
+              </div>
+            </div>
+            <div class="gift-body" aria-hidden="true">
+              <span class="ribbon-vertical"></span>
+              <span class="ribbon-horizontal"></span>
+              <span class="gift-tag">
+                <span>To: <strong id="tag-to">Bestie</strong></span>
+              </span>
+            </div>
+            <span class="gift-tap-label" id="gift-tap-label">
+              Tap to unwrap your gift
+            </span>
+          </button>
+
+          <!-- Revealed Message Card -->
+          <div class="gift-reveal-card" id="gift-reveal-card" aria-live="polite">
+            <div class="reveal-ribbon-badge">Official Christmas Gift Certificate</div>
+            <div class="reveal-quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote class="reveal-quote" id="gift-message">
+              I am here still you need gift in your life huhhhh
+            </blockquote>
+            <p class="reveal-caption">
+              Seriously though &mdash; limited edition, zero returns, lifetime annoyance included.
+              What more could a best friend possibly ask for?
+            </p>
+
+            <div class="reveal-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.3 6.2L21 9l-5 4.2 1.6 6.8L12 16.4 6.4 20 8 13.2 3 9l6.7-.8L12 2z"/></svg>
+              <span></span>
+            </div>
+
+            <div class="perk-ticket" id="perk-ticket">
+              <span class="perk-ticket-label">Bonus Bestie Voucher</span>
+              <p class="perk-ticket-text" id="perk-ticket-text">
+                1&times; Free late-night rant session (unlimited tea-spilling included)
+              </p>
+            </div>
+
+            <div class="reveal-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="celebrate-btn">
+                Pop More Confetti
+              </button>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="next-voucher-btn">
+                Next Bonus Voucher
+              </button>
+              <button type="button" class="btn btn-link-dark btn-sm" id="rewrap-btn">
+                Wrap it back up
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playful Bestie Perks Grid -->
+    <section class="section perks-section" id="perks">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-tag">Product Features</span>
+          <h2>Why I&rsquo;m Basically <span class="gold-italic">The Gift</span></h2>
+          <p class="section-sub">No receipt needed. Here&rsquo;s what comes bundled with me all year round.</p>
+        </div>
+
+        <div class="perks-grid">
+          <article class="perk-card reveal">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3>24/7 Drama Hotline</h3>
+            <p>Got tea to spill, random overthinking at 1 AM, or a wild story? I&rsquo;m picking up every time.</p>
+            <span class="perk-foot">Always online</span>
+          </article>
+
+          <article class="perk-card reveal">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+            </div>
+            <h3>Full-Time Hype Squad</h3>
+            <p>Whenever you forget how cool, smart, and unstoppable you are, consider me your loudest reminder.</p>
+            <span class="perk-foot">Zero hesitation</span>
+          </article>
+
+          <article class="perk-card reveal">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                <line x1="9" y1="9" x2="9.01" y2="9" />
+                <line x1="15" y1="9" x2="15.01" y2="9" />
+              </svg>
+            </div>
+            <h3>Free Roasting Service</h3>
+            <p>I&rsquo;ll tease you mercilessly until you laugh &mdash; and still be the very first person on your side.</p>
+            <span class="perk-foot">Complimentary</span>
+          </article>
+
+          <article class="perk-card reveal">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </div>
+            <h3>Actually Showing Up</h3>
+            <p>Good days, chaotic days, quiet days &mdash; I&rsquo;m genuinely grateful to be in your corner through all of it.</p>
+            <span class="perk-foot">Lifetime warranty</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heartfelt Letter Card -->
+    <section class="section letter-section" id="letter">
+      <div class="container">
+        <div class="letter-card reveal">
+          <div class="letter-stamp" aria-hidden="true">
+            <svg viewBox="0 0 60 60">
+              <rect x="3" y="3" width="54" height="54" rx="4" fill="none" stroke="#9e3341" stroke-width="1.5" stroke-dasharray="3 2" />
+              <text x="30" y="27" text-anchor="middle" fill="#9e3341" font-size="8" font-weight="700" letter-spacing="1.2">DEC 25</text>
+              <text x="30" y="40" text-anchor="middle" fill="#9e3341" font-size="9" font-family="Playfair Display, serif" font-style="italic">2026</text>
+            </svg>
+          </div>
+
+          <p class="letter-eyebrow">A real note (no jokes for 30 seconds)</p>
+          <h2 class="letter-salutation">Dear <span id="letter-to">Bestie</span>,</h2>
+
+          <div class="letter-body">
+            <p>
+              Jokes aside about being your gift &mdash; having you as my best friend honestly is one of the
+              best things in my life. Thank you for every random laugh, every honest talk, every chaotic
+              memory, and just for being genuinely <em>you</em>.
+            </p>
+            <p>
+              I hope this Christmas wraps you up in warmth, peace, good food, and people who love you as
+              much as you deserve. And when 2027 rolls in, I hope it brings you every single dream
+              you&rsquo;ve been quietly working toward.
+            </p>
+            <p>
+              No matter how busy life gets, I&rsquo;m always just one message away &mdash; ready to hype
+              you up, listen to the whole story, or annoy you on cue.
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <p class="signoff-warm">Merry Christmas &amp; happiest holidays,</p>
+            <p class="signoff-name" id="letter-from">Your Bestie</p>
+          </div>
+
+          <div class="wax-seal" aria-hidden="true" title="Sealed with bestie vibes">
+            <span>★</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Christmas Wish Jar -->
+    <section class="section wishes-section" id="wishes">
+      <div class="container">
+        <div class="wishes-card reveal">
+          <div class="wishes-copy">
+            <span class="section-tag">Little Jar of Joy</span>
+            <h2>Pick a <span class="gold-italic">Christmas Wish</span></h2>
+            <p class="section-sub left-align">
+              Every time you click, pull out a fresh wish for your Christmas and the year ahead.
+            </p>
+            <div class="wish-controls">
+              <button type="button" class="btn btn-primary" id="draw-wish-btn">
+                Draw a Wish
+              </button>
+              <span class="wish-counter" id="wish-counter">Wish 1 of 8</span>
+            </div>
+          </div>
+
+          <div class="wish-display" aria-live="polite">
+            <div class="wish-note" id="wish-note">
+              <span class="wish-note-num" id="wish-note-num">#01</span>
+              <p class="wish-note-text" id="wish-note-text">
+                May your coffee be warm, your playlists hit every time, and your heart feel ridiculously light today.
+              </p>
+              <span class="wish-note-tag" id="wish-note-tag">Cozy Energy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-script">Merry Christmas, <span id="footer-to">Bestie</span>!</p>
+      <p class="footer-sub">
+        Made with genuine appreciation, zero wrapping paper, and a lot of bestie energy &bull; 2026
+      </p>
+      <button type="button" class="footer-link-btn" id="footer-customize">
+        Customize names &amp; get a shareable link
+      </button>
+    </div>
+  </footer>
+
+  <!-- Personalize Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="close-modal" aria-label="Close">
+        &times;
+      </button>
+      <span class="section-tag">Make It Hers</span>
+      <h2 id="modal-title">Personalize This Card</h2>
+      <p class="modal-desc">
+        Add your friend&rsquo;s name and your name &mdash; it updates the page live and builds a link
+        you can copy and send.
+      </p>
+
+      <form id="personalize-form" class="modal-form">
+        <label class="field">
+          <span>Her Name (Bestie)</span>
+          <input type="text" id="input-to" maxlength="32" placeholder="e.g. Ananya" />
+        </label>
+        <label class="field">
+          <span>Your Name</span>
+          <input type="text" id="input-from" maxlength="32" placeholder="e.g. Aveek" />
+        </label>
+        <label class="field">
+          <span>Gift Box Message</span>
+          <textarea id="input-msg" rows="2" maxlength="160"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-ghost-dark" id="copy-link-btn">Copy Share Link</button>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
