@@ -2,6 +2,7 @@
   "use strict";
 
   const DEFAULT_DATA = {
+    museum: "BUTTERFLY",
     to: "Shreya",
     from: "Your Bestie",
     msg: "I am here still you need gift in your life huhhhh",
@@ -219,12 +220,13 @@
     const params = new URLSearchParams(window.location.search);
     let stored = {};
     try {
-      stored = JSON.parse(localStorage.getItem("shreya_museum_card") || "{}");
+      stored = JSON.parse(localStorage.getItem("butterfly_museum_card") || "{}");
     } catch {
       stored = {};
     }
 
     return {
+      museum: (params.get("museum") || stored.museum || DEFAULT_DATA.museum).trim() || DEFAULT_DATA.museum,
       to: (params.get("to") || stored.to || DEFAULT_DATA.to).trim() || DEFAULT_DATA.to,
       from: (params.get("from") || stored.from || DEFAULT_DATA.from).trim() || DEFAULT_DATA.from,
       msg: (params.get("msg") || stored.msg || DEFAULT_DATA.msg).trim() || DEFAULT_DATA.msg,
@@ -234,17 +236,24 @@
   let cardData = loadPersonalization();
 
   function applyPersonalization() {
+    const museumName = cardData.museum;
     const name = cardData.to;
-    ["door-name", "hero-name", "plaque-name", "tag-to", "letter-to", "footer-to"].forEach((id) => {
+
+    ["door-name", "hero-name", "plaque-name"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = museumName;
+    });
+
+    ["tag-to", "letter-to", "footer-to"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.textContent = name;
     });
 
     const navName = document.getElementById("nav-museum-name");
-    if (navName) navName.textContent = `${name} Museum`;
+    if (navName) navName.textContent = `${museumName} Museum`;
 
     const footerName = document.getElementById("footer-museum-name");
-    if (footerName) footerName.textContent = `${name} Museum`;
+    if (footerName) footerName.textContent = `${museumName} Museum`;
 
     const fromEl = document.getElementById("letter-from");
     if (fromEl) fromEl.textContent = cardData.from;
@@ -252,7 +261,7 @@
     const msgEl = document.getElementById("gift-message");
     if (msgEl) msgEl.textContent = cardData.msg;
 
-    document.title = `The ${name} Museum — Christmas Edition 2026`;
+    document.title = `The ${museumName} Museum — Christmas Edition 2026`;
   }
 
   applyPersonalization();
@@ -873,12 +882,13 @@
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     cardData = {
+      museum: cardData.museum || DEFAULT_DATA.museum,
       to: inputTo.value.trim() || DEFAULT_DATA.to,
       from: inputFrom.value.trim() || DEFAULT_DATA.from,
       msg: inputMsg.value.trim() || DEFAULT_DATA.msg,
     };
     try {
-      localStorage.setItem("shreya_museum_card", JSON.stringify(cardData));
+      localStorage.setItem("butterfly_museum_card", JSON.stringify(cardData));
     } catch {
       // ignore
     }
