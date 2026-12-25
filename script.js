@@ -5,7 +5,7 @@
     museum: "BUTTERFLY",
     to: "Shreya",
     from: "Your Bestie",
-    msg: "I am here still you need gift in your life huhhhh",
+    msg: "consider a little piece of my inner child wrapped up for you",
   };
 
   // --- Curated Museum Wings & 11 Wall-Mounted Photo Gifts ---
@@ -182,36 +182,36 @@
 
   const CHRISTMAS_WISHES = [
     {
-      text: "May your coffee be warm, your playlists hit every time, and your heart feel ridiculously light today.",
-      tag: "Cozy Energy",
+      text: "May your 2027 be packed with fearless dreams, sudden plot twists in your favor, and mornings that actually feel peaceful.",
+      tag: "New Year Energy",
     },
     {
-      text: "May 2027 bring you bold wins, peaceful mornings, and zero reasons to second-guess how awesome you are.",
-      tag: "Main Character",
+      text: "May every deadline turn manageable, every exam feel surprisingly kind, and every small win turn into a loud celebration.",
+      tag: "Batchmate Blessing",
     },
     {
-      text: "May every late-night laugh hurt your cheeks in the best way possible and turn into a core memory.",
-      tag: "Core Memories",
+      text: "May the inner child in you never lose her spark — keep laughing too hard, dreaming too big, and collecting random happy memories.",
+      tag: "Golden Spark",
     },
     {
-      text: "May you always find great lighting, magical clear skin, and warm vibes wherever you walk in.",
-      tag: "Practical Magic",
+      text: "May your coffee hit just right, your playlists never miss, and your favorite snacks mysteriously appear whenever you crave them.",
+      tag: "Everyday Magic",
     },
     {
-      text: "May the people around you always match your warmth, loyalty, and genuinely good energy.",
-      tag: "Real Ones Only",
+      text: "May you always be surrounded by people who cheer for you sincerely, match your kindness, and make ordinary days brighter.",
+      tag: "Real Ones",
     },
     {
-      text: "May you get everything you worked hard for — plus a few unexpected miracles just for fun.",
-      tag: "Plot Twist",
+      text: "May the coming year hand you places worth visiting, photos worth framing, and stories you’ll smile about years from now.",
+      tag: "Museum Worthy",
     },
     {
-      text: "May you never forget how much brighter ordinary days become simply because you’re in them.",
-      tag: "Heartfelt",
+      text: "May stress stay far away, good sleep finally find your schedule, and your smile keep outshining every fairy light.",
+      tag: "Peace & Glow",
     },
     {
-      text: "May your Christmas be filled with good food, twinkling lights, and minimal annoying people (except me).",
-      tag: "Holiday Classic",
+      text: "HAPPY NEW YEAR IN ADVANCE! May 2027 bring bigger adventures, louder laughter, and zero boring chapters — best wishes always!",
+      tag: "Cheers to 2027",
     },
   ];
 
@@ -220,7 +220,7 @@
     const params = new URLSearchParams(window.location.search);
     let stored = {};
     try {
-      stored = JSON.parse(localStorage.getItem("butterfly_museum_card") || "{}");
+      stored = JSON.parse(localStorage.getItem("butterfly_museum_card_v2") || "{}");
     } catch {
       stored = {};
     }
@@ -529,6 +529,19 @@
       if (e.key === "ArrowRight") showLightboxItem(activeLbIndex + 1);
     }
   });
+
+  // --- Entrance Premiere String Lights ---
+  const entranceLights = document.getElementById("entrance-lights");
+  if (entranceLights) {
+    const eCount = Math.max(12, Math.floor(window.innerWidth / 76));
+    for (let i = 0; i < eCount; i++) {
+      const b = document.createElement("span");
+      b.className = i % 3 === 1 ? "e-bulb is-amber" : "e-bulb";
+      b.style.setProperty("--e-dur", `${1.6 + Math.random() * 1.6}s`);
+      b.style.setProperty("--e-delay", `${Math.random() * 1.8}s`);
+      entranceLights.appendChild(b);
+    }
+  }
 
   // --- Fairy Lights ---
   const fairyLights = document.getElementById("fairy-lights");
@@ -888,7 +901,7 @@
       msg: inputMsg.value.trim() || DEFAULT_DATA.msg,
     };
     try {
-      localStorage.setItem("butterfly_museum_card", JSON.stringify(cardData));
+      localStorage.setItem("butterfly_museum_card_v2", JSON.stringify(cardData));
     } catch {
       // ignore
     }
